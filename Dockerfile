@@ -14,7 +14,7 @@ RUN apt-get -o APT::Update::Error-Mode=any -o Acquire::Retries=1 -o Acquire::htt
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir \
         --index-url https://download.pytorch.org/whl/cpu \
-        torch==2.15.0+cpu torchvision==0.29.0+cpu \
+        torch==2.15.0+cpu torchvision==0.29.2+cpu \
     && python -m pip install --no-cache-dir -r requirements.txt
 
 COPY accounts.py account_web.py serve_local.py annotations.py detection_ui.py app.py detect_video.py detector.py history_app.py init_db.py nutrition.py save_scene.py show_lists.py video_app.py video_camera.js video_tracking.py ./

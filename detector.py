@@ -2,6 +2,8 @@ from PIL import ImageStat
 from ultralytics import YOLO
 
 FRUIT_CLASSES = ("apple", "banana", "pear", "orange")
+PHOTO_CONFIDENCE = 0.25
+PHOTO_IMAGE_SIZE = 416
 DARK_PHOTO_THRESHOLD = 68
 BRIGHTENING_GAMMA = 0.67
 NEAR_DUPLICATE_IOU = 0.95
@@ -48,7 +50,7 @@ class FruitDetector:
     def __init__(self, weights):
         self.model = YOLO(weights)
 
-    def detect_photo(self, image, confidence=0.25, class_names=FRUIT_CLASSES):
+    def detect_photo(self, image, confidence=PHOTO_CONFIDENCE, class_names=FRUIT_CLASSES):
         if image.mode != "RGB":
             image = image.convert("RGB")
         if ImageStat.Stat(image.convert("L")).mean[0] < DARK_PHOTO_THRESHOLD:
@@ -56,11 +58,11 @@ class FruitDetector:
 
         return remove_near_duplicates(self.detect(image, confidence=confidence, class_names=class_names))
 
-    def detect(self, image, confidence=0.25, class_names=FRUIT_CLASSES):
+    def detect(self, image, confidence=PHOTO_CONFIDENCE, class_names=FRUIT_CLASSES):
         result = self.model.predict(
             source=image,
             conf=confidence,
-            imgsz=416,
+            imgsz=PHOTO_IMAGE_SIZE,
             device="cpu",
             verbose=False
         )[0]

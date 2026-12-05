@@ -1,3 +1,14 @@
 /data/app/
+/data/own/
+/data/organizers/
+/data/dfv-multiclass/
+/artifacts/
+/runs/
+/.env
+/.venv/
+/yolo26n.pt
+__pycache__/
+*.py[cod]
+*.cache
 /weights/*
 !/weights/best.pt

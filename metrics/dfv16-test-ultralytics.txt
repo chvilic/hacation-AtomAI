@@ -1,0 +1,21 @@
+Ultralytics 8.4.227  Python-3.13.15 torch-2.15.0+cpu CPU (Intel Core Ultra 5 225H)
+DFV16 test | device=cpu split=test imgsz=416 batch=4 workers=0
+
+             Class     Images  Instances     Box(P          R      mAP50  mAP50-95)
+                   all        452       1942       0.99      0.978      0.997      0.938
+                 apple        145        277          1       0.98      0.995      0.954
+                banana         53        122      0.999          1          1      0.925
+                  pear         93        211      0.995      0.921      0.997      0.963
+                orange         73        121      0.992      0.992          1      0.957
+               avocado         70         92          1      0.993          1       0.97
+                  corn         72        112      0.976      0.964      0.995      0.911
+              cucumber         65        105      0.971      0.961      0.993      0.887
+              eggplant         68         92      0.992          1          1      0.926
+                  kiwi         67        110      0.992      0.991          1      0.959
+                 lemon         68        107      0.991      0.978      0.999      0.949
+                 mango         71         97          1      0.984          1      0.969
+          green_pepper         75        123      0.982      0.984      0.993      0.932
+           pomegranate         78        141          1      0.969      0.999      0.938
+                potato         69        115      0.961      0.957      0.979      0.941
+                tomato         66        117          1       0.99          1      0.895
+Speed: 0.1ms preprocess, 9.0ms inference, 0.0ms loss, 0.3ms postprocess per image

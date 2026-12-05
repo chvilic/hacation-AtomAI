@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtomAI · Защита проекта</title>
+<style>
+:root{color-scheme:light;--ink:#163830;--muted:#526960;--paper:#f9faf2;--wash:#ecf2e6;--lime:#d8ef85;--line:#c9d7c9}
+*{box-sizing:border-box}body{margin:0;background:#142d26;color:var(--ink);font:clamp(15px,2.05vw,28px)/1.4 "Segoe UI",sans-serif}
+article{display:none;margin:3vh auto;padding:5vw 6vw;max-width:1440px;width:94vw;min-height:83vh;background:var(--paper);border-radius:24px}
+article.active,article:first-of-type:not(.hidden){display:block}
+h1,h2,p,figure{margin:0}h1,h2{line-height:1.05;letter-spacing:-.042em}h1{font-size:clamp(54px,8vw,130px)}h2{font-size:clamp(34px,5.2vw,78px);margin:0 0 .55em}
+p+p{margin-top:.7em}.eyebrow,.source{font-size:.66em;color:var(--muted);letter-spacing:.04em}.eyebrow{margin:0 0 1.5em;font-weight:650;text-transform:uppercase}.source{margin:1.4em 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}.title{margin:.2em 0 .32em}.lead{font-size:1.2em;max-width:24ch}.team{margin:2em 0 0;font-weight:650}
+figure{overflow:hidden;border-radius:16px;background:var(--wash)}figure img{display:block;width:100%;max-height:56vh;object-fit:contain}
+figcaption{padding:.8em 1em;font-size:.7em;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.65em;margin-top:1em}
+.tile{border-radius:14px;background:var(--wash);padding:.8em}.tile strong{display:block;font-size:clamp(24px,3.9vw,62px);line-height:1.1}.tile.accent{background:var(--lime)}
+ol{padding-left:1.3em;margin:.5em 0}li{margin:.48em 0}.small{font-size:.84em}table{border-collapse:collapse;width:100%;font-size:.87em}th,td{text-align:left;padding:.45em .45em;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+nav{position:fixed;right:5vw;bottom:2vh;display:flex;align-items:center;gap:.55em;color:#fff;font-size:.65em}
+button{border:0;background:#d8ef85;color:#163830;border-radius:100px;font:inherit;font-weight:650;padding:.36em .9em;cursor:pointer}
+a{color:inherit}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:1em}.tiles{grid-template-columns:1fr 1fr}article{min-height:86vh}}
+@media print{@page{size:13.333in 7.5in;margin:0}body{background:white;font-size:18pt;print-color-adjust:exact}article,article.active,article.hidden{display:block!important;width:13.333in;height:7.5in;min-height:0;margin:0;padding:.55in .68in;border-radius:0;page-break-after:always}article:last-of-type{page-break-after:auto}nav{display:none}figure img{max-height:4.5in}}
+</style>
+<article>
+  <div class="grid">
+    <div><p class="eyebrow">AtomAI Hack / Еда и напитки</p><h1 class="title">AtomAI</h1>
+      <p class="lead">Фрукты на фото и видео. Рамки, количество и история сцен.</p>
+      <p class="team">Роман Янаков · Максим Пыльцын</p></div>
+    <div class="tile accent"><strong>2 груши</strong><strong>1 яблоко</strong><p>Результат на снимке DFV16.</p><p class="source"><a href="demo/photo-result.json">Рамки и уверенность в JSON</a></p></div>
+  </div>
+</article>
+<article>
+  <p class="eyebrow">Задача</p><h2>Проверка фруктового набора</h2>
+  <div class="grid"><p class="lead">Сборщик фотографирует лоток и сверяет разложенные фрукты с заказом.</p>
+  <ol><li>Загрузить JPEG или PNG.</li><li>Проверить рамки, уверенность и счётчики.</li><li>Сохранить сцену в SQLite.</li><li>Открыть историю и выгрузить запись в JSON.</li></ol></div>
+  <p class="source">Веб-интерфейс работает на компьютере и телефоне. Фото и видео можно снять в браузере.</p>
+</article>
+<article>
+  <p class="eyebrow">Обучение</p><h2>YOLO26n на 15 классах</h2>
+  <div class="grid"><div><p>Использовали целые кадры DFV16 с рамками. Красные и жёлтые яблоки объединили.</p>
+  <p>В обучение добавили 22 публичных фоновых кадра с посудой без целевых объектов.</p>
+  <p class="source">20 эпох · вход 416 px · CPU Intel Core Ultra 5 225H</p></div>
+  <table><thead><tr><th>Раздел</th><th>Фото</th></tr></thead><tbody><tr><td>Обучение</td><td>2 134</td></tr><tr><td>Валидация</td><td>453</td></tr><tr><td>Тест</td><td>452</td></tr></tbody></table></div>
+  <p class="source"><a href="https://zenodo.org/records/22783222">DFV16</a> · <a href="evidence/open-images-cup-sources.json">Происхождение фоновых кадров</a> · <a href="evidence/dfv-multiclass-epochs.csv">Журнал эпох</a></p>
+</article>
+<article>
+  <p class="eyebrow">Публичный тест / 452 фото</p><h2>На DFV16 счёт совпал на 434 фото</h2>
+  <div class="tiles"><div class="tile"><strong>0,997</strong>mAP50</div><div class="tile"><strong>0,938</strong>mAP50–95</div><div class="tile accent"><strong>0,981</strong>Macro F1</div></div>
+  <p style="margin-top:1.1em">mAP — 15 классов. Macro F1 — четыре класса кейса, порог 0,25 и IoU 0,50. MAE количества — 0,0144 на класс и фото.</p>
+  <p class="source">В материалах пока нет подтверждённого зачётного набора собственной съёмки или результата организаторов. <a href="../../metrics/">Отчёты</a></p>
+</article>
+<article>
+  <p class="eyebrow">Ограничения</p><h2>Сложные сцены с грушами</h2>
+  <div class="grid"><div><p>На внешних фото модель находила хотя бы одну грушу в пяти из девяти грушевых сцен. Плотные группы и перекрытия по-прежнему дают пропуски, груша иногда определяется как авокадо.</p>
+  <p>Для фото добавили осветление тёмных кадров и подавление почти совпадающих рамок.</p></div>
+  <div class="tile"><strong>20 / 27</strong>внешних сцен с верным набором целевых классов. В ранней версии — 13 из 27.</div></div>
+  <p class="source"><a href="evidence/comparisons.json">Проверочные примеры</a> · <a href="model-analysis.md">Разбор ошибок</a></p>
+</article>
+<article>
+  <p class="eyebrow">Демонстрация</p><h2>Сцена, история и экспорт</h2>
+  <div class="grid"><ol><li>Загрузить фото, распознать, сохранить.</li><li>Повторно открыть сцену, скачать JSON.</li><li>Показать короткое видео с ID треков.</li></ol>
+  <div class="small"><p><strong>Роман</strong> — данные, обучение, детектор, фотообработка, КБЖУ и интеграция.</p>
+  <p><strong>Максим</strong> — SQLite, история и экспорт, ранняя проверка, видео, аккаунты и PWA.</p></div></div>
+  <p class="source"><a href="../../README.md">Код и инструкция запуска</a> · <a href="defense-script.md">Сценарий защиты</a></p>
+</article>
+<nav aria-label="Навигация по слайдам"><button type="button" id="prev" aria-label="Предыдущий слайд">←</button><span id="counter"></span><button type="button" id="next" aria-label="Следующий слайд">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('article')];
+let current=0;
+function show(index){
+  current=Math.min(Math.max(index,0),slides.length-1);
+  slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.classList.toggle('hidden',i!==current)});
+  document.querySelector('#counter').textContent=(current+1)+' / '+slides.length;
+  document.querySelector('#prev').disabled=current===0;
+  document.querySelector('#next').disabled=current===slides.length-1;
+}
+document.querySelector('#prev').onclick=()=>show(current-1);
+document.querySelector('#next').onclick=()=>show(current+1);
+document.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight')show(current+1);
+  if(event.key==='ArrowLeft')show(current-1);
+});
+show(0);
+</script>
+</html>

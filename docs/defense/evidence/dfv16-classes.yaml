@@ -1,0 +1,19 @@
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: apple
+  1: banana
+  2: pear
+  3: orange
+  4: avocado
+  5: corn
+  6: cucumber
+  7: eggplant
+  8: kiwi
+  9: lemon
+  10: mango
+  11: green_pepper
+  12: pomegranate
+  13: potato
+  14: tomato

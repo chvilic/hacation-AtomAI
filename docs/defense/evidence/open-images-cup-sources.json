@@ -1,0 +1,512 @@
+{
+  "source": "Open Images V7",
+  "labels": "Verified background scenes without any of the 15 DFV16 target classes. Train labels are empty.",
+  "train": [
+    {
+      "boxes": [
+        [
+          15,
+          0.2963526,
+          0.15450644,
+          0.8662614,
+          0.8261803
+        ]
+      ],
+      "file": "context_8d279daa12ffc691.jpg",
+      "image_id": "8d279daa12ffc691",
+      "source": "https://www.flickr.com/photos/davidw/1289167157",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "David"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.15162455,
+          0.09566787,
+          0.9711191,
+          0.95126355
+        ]
+      ],
+      "file": "context_c88aa18f9fffa58d.jpg",
+      "image_id": "c88aa18f9fffa58d",
+      "source": "https://www.flickr.com/photos/wapster/8296913114",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Wapster"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.062921345,
+          0.28125,
+          0.9932584,
+          0.959375
+        ]
+      ],
+      "file": "context_dcdbabe52cb921f4.jpg",
+      "image_id": "dcdbabe52cb921f4",
+      "source": "https://www.flickr.com/photos/jenumfamily/5423247351",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Jeremy Jenum"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.18502203,
+          0.12444445,
+          0.6798825,
+          0.96444446
+        ]
+      ],
+      "file": "context_42894a81eca95732.jpg",
+      "image_id": "42894a81eca95732",
+      "source": "https://www.flickr.com/photos/rankingfuuta/4645322024",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Aaron Stidwell"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.18958333,
+          0.228125,
+          1.0,
+          0.7921875
+        ]
+      ],
+      "file": "context_a234b17c1813407c.jpg",
+      "image_id": "a234b17c1813407c",
+      "source": "https://www.flickr.com/photos/clownfish/12580109095",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Mike Spasoff"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.58125,
+          0.2796875,
+          0.99791664,
+          0.8453125
+        ]
+      ],
+      "file": "context_1d7929b66a611ea8.jpg",
+      "image_id": "1d7929b66a611ea8",
+      "source": "https://www.flickr.com/photos/little_yiye/6317035320",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "&gt;littleyiye&lt;"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.05625,
+          0.4984375,
+          0.32083333,
+          0.784375
+        ]
+      ],
+      "file": "context_800ee74da18e4ed4.jpg",
+      "image_id": "800ee74da18e4ed4",
+      "source": "https://www.flickr.com/photos/ryoichitanaka/4018266542",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Ryoichi Tanaka"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.41666666,
+          0.615625,
+          0.73125,
+          0.890625
+        ]
+      ],
+      "file": "context_182c1f2bfa4b4280.jpg",
+      "image_id": "182c1f2bfa4b4280",
+      "source": "https://www.flickr.com/photos/dan_sai/3462798057",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Dan_Sai"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.17870036,
+          0.18592058,
+          0.99458486,
+          0.91516244
+        ]
+      ],
+      "file": "context_1e6104d5518cb3f9.jpg",
+      "image_id": "1e6104d5518cb3f9",
+      "source": "https://www.flickr.com/photos/46695600@N03/6641737061",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "mi)"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.28865978,
+          0.16186252,
+          0.8041237,
+          0.70731705
+        ]
+      ],
+      "file": "context_5e7860330b1ce233.jpg",
+      "image_id": "5e7860330b1ce233",
+      "source": "https://www.flickr.com/photos/scottfeldstein/421413768",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "scott feldstein"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.3421829,
+          0.41371682,
+          0.6563422,
+          0.7876106
+        ]
+      ],
+      "file": "context_c533c5cf9e9558b5.jpg",
+      "image_id": "c533c5cf9e9558b5",
+      "source": "https://www.flickr.com/photos/127788543@N02/15162408928",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Roberto T"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.33125,
+          0.0625,
+          0.8520833,
+          0.4078125
+        ]
+      ],
+      "file": "context_a32e3afe08e4a238.jpg",
+      "image_id": "a32e3afe08e4a238",
+      "source": "https://www.flickr.com/photos/sashafatcat/4677388545",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Paul Joseph"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.384375,
+          0.0,
+          0.990625,
+          1.0
+        ]
+      ],
+      "file": "context_f1f7ff1db85041ce.jpg",
+      "image_id": "f1f7ff1db85041ce",
+      "source": "https://www.flickr.com/photos/littledebbie11/3193173953",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Debs (ò‿ó)♪"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.07039711,
+          0.18953069,
+          0.7256318,
+          0.8862816
+        ]
+      ],
+      "file": "context_34aebaebe39bfaf0.jpg",
+      "image_id": "34aebaebe39bfaf0",
+      "source": "https://www.flickr.com/photos/carlescv/6429975597",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Carles Caño Valls"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.05102041,
+          0.30326295,
+          0.9897959,
+          1.0
+        ]
+      ],
+      "file": "context_52072b5c865a4f30.jpg",
+      "image_id": "52072b5c865a4f30",
+      "source": "https://www.flickr.com/photos/m-nicolson/3115946285",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Mark Nicolson"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.27742946,
+          0.27291667,
+          0.50940436,
+          0.48958334
+        ],
+        [
+          15,
+          0.47178683,
+          0.475,
+          0.8260188,
+          0.84166664
+        ],
+        [
+          15,
+          0.5768025,
+          0.30208334,
+          0.77272725,
+          0.50416666
+        ],
+        [
+          15,
+          0.5893417,
+          0.16666667,
+          0.79623824,
+          0.39583334
+        ]
+      ],
+      "file": "context_668233ba2eb61801.jpg",
+      "image_id": "668233ba2eb61801",
+      "source": "https://www.flickr.com/photos/8176740@N05/6147191008",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Garry Knight"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.40208334,
+          0.515625,
+          0.96875,
+          0.934375
+        ]
+      ],
+      "file": "context_d4c9a417b5e7ba37.jpg",
+      "image_id": "d4c9a417b5e7ba37",
+      "source": "https://www.flickr.com/photos/richmooremi/4872716344",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Rich Moore"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.11614173,
+          0.49585405,
+          0.53543305,
+          0.8822554
+        ]
+      ],
+      "file": "context_d0bbfdd40af35fcc.jpg",
+      "image_id": "d0bbfdd40af35fcc",
+      "source": "https://www.flickr.com/photos/jking89/4573304934",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Joe King"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.4283604,
+          0.07505519,
+          0.7548006,
+          0.6931567
+        ]
+      ],
+      "file": "context_155600e5f1221f8c.jpg",
+      "image_id": "155600e5f1221f8c",
+      "source": "https://www.flickr.com/photos/s-a-m/6311652316",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Samantha"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.0,
+          0.2375,
+          0.2078125,
+          0.68541664
+        ],
+        [
+          15,
+          0.1640625,
+          0.0,
+          0.2421875,
+          0.052083332
+        ],
+        [
+          15,
+          0.2359375,
+          0.0,
+          0.3671875,
+          0.14166667
+        ],
+        [
+          15,
+          0.365625,
+          0.0,
+          0.5546875,
+          0.21666667
+        ],
+        [
+          15,
+          0.3890625,
+          0.1875,
+          0.828125,
+          0.85
+        ]
+      ],
+      "file": "context_0d1a357f911ec13c.jpg",
+      "image_id": "0d1a357f911ec13c",
+      "source": "https://www.flickr.com/photos/kalaok/2510779863",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "pan vanessa"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.2096531,
+          0.012958963,
+          0.81900454,
+          0.67818576
+        ]
+      ],
+      "file": "context_50fc4e3695dc7c0e.jpg",
+      "image_id": "50fc4e3695dc7c0e",
+      "source": "https://www.flickr.com/photos/10925100@N07/15661842815",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Gyda Björg Elíasdóttir"
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.12324493,
+          0.05636743,
+          0.87831515,
+          0.9102296
+        ]
+      ],
+      "file": "context_b0675e458b303b40.jpg",
+      "image_id": "b0675e458b303b40",
+      "source": "https://www.flickr.com/photos/bloggers/18070506304",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Reynosa Blogs"
+    }
+  ],
+  "held_out": [
+    {
+      "boxes": [
+        [
+          15,
+          0.5171875,
+          0.4,
+          0.8203125,
+          0.81041664
+        ]
+      ],
+      "file": "context_a459749f4e5769bd.jpg",
+      "image_id": "a459749f4e5769bd",
+      "source": "https://www.flickr.com/photos/andnancysays/4359461891",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Nancy Qian",
+      "expected_fruit_counts": {}
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.019855596,
+          0.08303249,
+          0.99819493,
+          0.99458486
+        ]
+      ],
+      "file": "context_cd7f62ec61b117b6.jpg",
+      "image_id": "cd7f62ec61b117b6",
+      "source": "https://www.flickr.com/photos/kaythaney/9445233205",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "kaythaney",
+      "expected_fruit_counts": {}
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.03429603,
+          0.03068592,
+          0.8700361,
+          0.96570396
+        ]
+      ],
+      "file": "context_e12d3e0517297b73.jpg",
+      "image_id": "e12d3e0517297b73",
+      "source": "https://www.flickr.com/photos/darioalvarez/13331653244",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Dario Alvarez",
+      "expected_fruit_counts": {}
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.0020833334,
+          0.13846155,
+          0.28958333,
+          0.77692306
+        ]
+      ],
+      "file": "context_dc24d0bfa98cc138.jpg",
+      "image_id": "dc24d0bfa98cc138",
+      "source": "https://www.flickr.com/photos/bagogames/18323494901",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "BagoGames",
+      "expected_fruit_counts": {}
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.123893805,
+          0.0,
+          0.70353985,
+          0.6946903
+        ]
+      ],
+      "file": "context_1de0d03ace1248c5.jpg",
+      "image_id": "1de0d03ace1248c5",
+      "source": "https://www.flickr.com/photos/soullenses/6628688115",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Sara AlMutawa",
+      "expected_fruit_counts": {}
+    },
+    {
+      "boxes": [
+        [
+          15,
+          0.06859206,
+          0.037906136,
+          0.93501806,
+          0.8971119
+        ]
+      ],
+      "file": "context_9c14f9bf3d3f68de.jpg",
+      "image_id": "9c14f9bf3d3f68de",
+      "source": "https://www.flickr.com/photos/16765047@N00/5625787211/",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Marshall Kirkpatrick",
+      "expected_fruit_counts": {}
+    }
+  ],
+  "total_training_photos": 2134
+}

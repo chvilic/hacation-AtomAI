@@ -1,0 +1,94 @@
+{
+  "source": "DFV16_v1.0_YOLO_Detection.zip",
+  "names": [
+    "apple",
+    "banana",
+    "pear",
+    "orange",
+    "avocado",
+    "corn",
+    "cucumber",
+    "eggplant",
+    "kiwi",
+    "lemon",
+    "mango",
+    "green_pepper",
+    "pomegranate",
+    "potato",
+    "tomato"
+  ],
+  "splits": {
+    "train": {
+      "photos": 2112,
+      "boxes": {
+        "orange": 565,
+        "avocado": 428,
+        "potato": 540,
+        "pear": 991,
+        "mango": 453,
+        "cucumber": 491,
+        "eggplant": 427,
+        "green_pepper": 577,
+        "tomato": 547,
+        "pomegranate": 662,
+        "kiwi": 514,
+        "apple": 1301,
+        "lemon": 499,
+        "corn": 525,
+        "banana": 571
+      },
+      "source_apple_colors": {
+        "red": 723,
+        "yellow": 578
+      }
+    },
+    "val": {
+      "photos": 453,
+      "boxes": {
+        "apple": 280,
+        "orange": 122,
+        "cucumber": 106,
+        "tomato": 118,
+        "pear": 211,
+        "green_pepper": 124,
+        "eggplant": 92,
+        "pomegranate": 141,
+        "potato": 116,
+        "avocado": 92,
+        "mango": 97,
+        "kiwi": 111,
+        "corn": 112,
+        "lemon": 107,
+        "banana": 123
+      },
+      "source_apple_colors": {
+        "yellow": 124,
+        "red": 156
+      }
+    },
+    "test": {
+      "photos": 452,
+      "boxes": {
+        "apple": 277,
+        "kiwi": 110,
+        "mango": 97,
+        "orange": 121,
+        "green_pepper": 123,
+        "cucumber": 105,
+        "tomato": 117,
+        "pomegranate": 141,
+        "lemon": 107,
+        "potato": 115,
+        "pear": 211,
+        "avocado": 92,
+        "eggplant": 92,
+        "corn": 112,
+        "banana": 122
+      },
+      "source_apple_colors": {
+        "yellow": 123,
+        "red": 154
+      }
+    }
+  }
+}

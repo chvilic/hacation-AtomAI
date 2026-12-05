@@ -1,0 +1,61 @@
+{
+  "dataset": "dfv-multiclass",
+  "split": "test",
+  "images": 452,
+  "weights_sha256": "d4fe654968dc4ea4ef75cc8b9f52cdff9d6b1838385eae8d03af7ae875582ba0",
+  "confidence": 0.25,
+  "matching_iou": 0.5,
+  "pipeline": "FruitDetector.detect_photo, all classes before filtering to the four target classes",
+  "background_images": 180,
+  "background_images_with_predictions": 1,
+  "background_false_boxes": 1,
+  "exact_counts_all_four": 434,
+  "macro_f1": 0.9813517079411269,
+  "mean_per_class_count_mae": 0.014380530973451327,
+  "per_class": {
+    "apple": {
+      "instances": 277,
+      "tp": 273,
+      "fp": 4,
+      "fn": 4,
+      "absolute_count_error": 6,
+      "precision": 0.9855595667870036,
+      "recall": 0.9855595667870036,
+      "f1": 0.9855595667870036,
+      "count_mae": 0.01327433628318584
+    },
+    "banana": {
+      "instances": 122,
+      "tp": 122,
+      "fp": 2,
+      "fn": 0,
+      "absolute_count_error": 2,
+      "precision": 0.9838709677419355,
+      "recall": 1.0,
+      "f1": 0.991869918699187,
+      "count_mae": 0.004424778761061947
+    },
+    "pear": {
+      "instances": 211,
+      "tp": 197,
+      "fp": 4,
+      "fn": 14,
+      "absolute_count_error": 16,
+      "precision": 0.9800995024875622,
+      "recall": 0.933649289099526,
+      "f1": 0.9563106796116505,
+      "count_mae": 0.035398230088495575
+    },
+    "orange": {
+      "instances": 121,
+      "tp": 119,
+      "fp": 0,
+      "fn": 2,
+      "absolute_count_error": 2,
+      "precision": 1.0,
+      "recall": 0.9834710743801653,
+      "f1": 0.9916666666666667,
+      "count_mae": 0.004424778761061947
+    }
+  }
+}

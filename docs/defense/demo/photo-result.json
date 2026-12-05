@@ -1,0 +1,41 @@
+{
+  "source": "DFV16 test",
+  "source_archive": "DFV16_v1.0_YOLO_Detection.zip",
+  "original_file": "B_MFV_112_JPG.rf.03d5cacb2a9b0192332e930a32f25d4f.jpg",
+  "dimensions": [
+    3024,
+    4032
+  ],
+  "detections": [
+    {
+      "class_name": "pear",
+      "confidence": 0.9529517889022827,
+      "bbox_xyxy": [
+        1171.15625,
+        1810.103759765625,
+        2154.375,
+        2798.732666015625
+      ]
+    },
+    {
+      "class_name": "pear",
+      "confidence": 0.948538064956665,
+      "bbox_xyxy": [
+        638.0278930664062,
+        1003.1009521484375,
+        1718.06591796875,
+        1821.524658203125
+      ]
+    },
+    {
+      "class_name": "apple",
+      "confidence": 0.9313138127326965,
+      "bbox_xyxy": [
+        204.95143127441406,
+        2138.93115234375,
+        1191.4466552734375,
+        3056.259521484375
+      ]
+    }
+  ]
+}
