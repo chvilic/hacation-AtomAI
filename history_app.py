@@ -5,6 +5,7 @@ from io import BytesIO
 import streamlit as st
 from PIL import Image, ImageDraw, ImageOps
 
+from nutrition import FOOD_NAMES
 from show_lists import get_scene, list_scenes
 
 
@@ -27,6 +28,13 @@ def show_detection_result(image, detections, caption):
         f"Яблоки: {counts['apple']} · Бананы: {counts['banana']} · "
         f"Груши: {counts['pear']} · Апельсины: {counts['orange']}"
     )
+    extra_counts = [
+        f"{FOOD_NAMES.get(food, food)}: {count}"
+        for food, count in counts.items()
+        if food not in {"apple", "banana", "pear", "orange"}
+    ]
+    if extra_counts:
+        st.write(" · ".join(extra_counts))
 
 
 def show_history():

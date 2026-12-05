@@ -6,7 +6,7 @@ class FruitDetector:
     def __init__(self, weights):
         self.model = YOLO(weights)
 
-    def detect(self, image, confidence=0.25):
+    def detect(self, image, confidence=0.25, class_names=FRUIT_CLASSES):
         result = self.model.predict(
             source=image,
             conf=confidence,
@@ -21,9 +21,9 @@ class FruitDetector:
             class_id = int(box.cls.item())
             class_name = result.names[class_id]
 
-            if class_name in FRUIT_CLASSES:
+            if class_name in class_names:
                 detections.append({
-                    "class_name": result.names[class_id],
+                    "class_name": class_name,
                     "confidence": box.conf.item(),
                     "bbox_xyxy": box.xyxy[0].tolist(),
                 })

@@ -13,6 +13,9 @@ from nutrition import FOOD_NAMES, calculate_portion
 from save_scene import save_scene
 
 
+DEFAULT_WEIGHTS = Path(__file__).resolve().parent / "weights" / "best.pt"
+
+
 def clear_photo_result():
     st.session_state.pop("photo_result", None)
     for food in st.session_state.pop("nutrition_foods", []):
@@ -64,13 +67,13 @@ def show_photo_upload():
         return
 
     if st.button("Распознать", type="primary", key="detect_photo"):
-        weights_path = os.environ.get("ATOMAI_WEIGHTS")
-        if not weights_path or not Path(weights_path).is_file():
-            st.error("Файл весов не найден. Укажи путь к best.pt в ATOMAI_WEIGHTS.")
+        weights_path = Path(os.environ.get("ATOMAI_WEIGHTS") or DEFAULT_WEIGHTS)
+        if not weights_path.is_file():
+            st.error("Файл весов не найден. Положи best.pt в weights/ или укажи путь в ATOMAI_WEIGHTS.")
             return
 
         with st.spinner("Распознаём фрукты…"):
-            detections = FruitDetector(weights_path).detect(image)
+            detections = FruitDetector(str(weights_path)).detect(image, class_names=FOOD_NAMES)
         st.session_state["photo_result"] = {"detections": detections}
 
     result = st.session_state.get("photo_result")
