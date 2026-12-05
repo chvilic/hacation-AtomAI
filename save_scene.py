@@ -6,7 +6,7 @@ from pathlib import Path
 
 DATABASE_PATH = Path(__file__).resolve().parent / "data" / "app" / "scenes.sqlite3"
 
-detections =[]
+detections = []
 
 
 def save_scene(image_bytes, source_type, source_name, detections, video_time_ms=None):

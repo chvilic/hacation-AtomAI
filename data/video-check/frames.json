@@ -1,0 +1,75 @@
+{
+  "source": "test-fruits.mp4",
+  "scope": "Ручная разметка отобранных кадров одного тестового ролика. Использовать для сравнения предсказаний на этих сценах.",
+  "classes": {
+    "0": "apple",
+    "1": "banana",
+    "2": "pear",
+    "3": "orange"
+  },
+  "images": 8,
+  "instances": {
+    "apple": 31,
+    "banana": 0,
+    "pear": 0,
+    "orange": 0
+  },
+  "frames": [
+    {
+      "frame": 285,
+      "time_seconds": 9.513,
+      "image": "images/val/test-fruits/frame_000285.jpg",
+      "label": "labels/val/test-fruits/frame_000285.txt",
+      "apples": 4
+    },
+    {
+      "frame": 300,
+      "time_seconds": 10.014,
+      "image": "images/val/test-fruits/frame_000300.jpg",
+      "label": "labels/val/test-fruits/frame_000300.txt",
+      "apples": 4
+    },
+    {
+      "frame": 322,
+      "time_seconds": 10.748,
+      "image": "images/val/test-fruits/frame_000322.jpg",
+      "label": "labels/val/test-fruits/frame_000322.txt",
+      "apples": 4
+    },
+    {
+      "frame": 345,
+      "time_seconds": 11.516,
+      "image": "images/val/test-fruits/frame_000345.jpg",
+      "label": "labels/val/test-fruits/frame_000345.txt",
+      "apples": 4
+    },
+    {
+      "frame": 374,
+      "time_seconds": 12.484,
+      "image": "images/val/test-fruits/frame_000374.jpg",
+      "label": "labels/val/test-fruits/frame_000374.txt",
+      "apples": 4
+    },
+    {
+      "frame": 464,
+      "time_seconds": 15.488,
+      "image": "images/val/test-fruits/frame_000464.jpg",
+      "label": "labels/val/test-fruits/frame_000464.txt",
+      "apples": 4
+    },
+    {
+      "frame": 569,
+      "time_seconds": 18.993,
+      "image": "images/val/test-fruits/frame_000569.jpg",
+      "label": "labels/val/test-fruits/frame_000569.txt",
+      "apples": 3
+    },
+    {
+      "frame": 599,
+      "time_seconds": 19.994,
+      "image": "images/val/test-fruits/frame_000599.jpg",
+      "label": "labels/val/test-fruits/frame_000599.txt",
+      "apples": 4
+    }
+  ]
+}
