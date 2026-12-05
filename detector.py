@@ -5,6 +5,9 @@ FRUIT_CLASSES = ("apple", "banana", "pear", "orange")
 DARK_PHOTO_THRESHOLD = 68
 BRIGHTENING_GAMMA = 0.67
 NEAR_DUPLICATE_IOU = 0.95
+WEAK_DUPLICATE_IOU = 0.85
+STRONG_DETECTION_CONFIDENCE = 0.85
+WEAK_DETECTION_CONFIDENCE = 0.35
 BRIGHTENING_LUT = [round(255 * (value / 255) ** BRIGHTENING_GAMMA) for value in range(256)] * 3
 
 
@@ -21,11 +24,22 @@ def bbox_iou(first, second):
     return intersection / union if union > 0 else 0
 
 
+def is_duplicate(detection, stronger):
+    overlap = bbox_iou(detection["bbox_xyxy"], stronger["bbox_xyxy"])
+    if overlap >= NEAR_DUPLICATE_IOU:
+        return True
+    return (
+        overlap >= WEAK_DUPLICATE_IOU
+        and detection["class_name"] != stronger["class_name"]
+        and detection["confidence"] < WEAK_DETECTION_CONFIDENCE
+        and stronger["confidence"] >= STRONG_DETECTION_CONFIDENCE
+    )
+
+
 def remove_near_duplicates(detections):
     kept = []
     for detection in sorted(detections, key=lambda item: item["confidence"], reverse=True):
-        box = detection["bbox_xyxy"]
-        if all(bbox_iou(box, item["bbox_xyxy"]) < NEAR_DUPLICATE_IOU for item in kept):
+        if not any(is_duplicate(detection, item) for item in kept):
             kept.append(detection)
     return kept
 
