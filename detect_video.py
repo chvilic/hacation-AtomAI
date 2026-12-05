@@ -5,6 +5,10 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from PIL import Image
+
+from annotations import render_detections
+
 
 FRUIT_CLASSES = {"apple", "banana", "pear", "orange"}
 
@@ -19,8 +23,26 @@ def filter_unconfirmed_tracks(result, confirmed_ids, threshold):
     return result[[index for index, track_id in enumerate(track_ids) if track_id in confirmed_ids]]
 
 
-def annotate_video(model, source, output, confidence, class_ids, confirm_confidence=None):
+def detections_from_result(result):
+    detections = []
+    for x1, y1, x2, y2, *track, confidence, class_id in result.boxes.data.cpu().tolist():
+        item = {
+            "class_name": result.names[int(class_id)],
+            "confidence": confidence,
+            "bbox_xyxy": (x1, y1, x2, y2),
+        }
+        if track:
+            item["track_id"] = int(track[0])
+        detections.append(item)
+    return detections
+
+
+def annotate_video(
+    model, source, output, confidence, class_ids, confirm_confidence=None,
+    *, on_detections=None,
+):
     import cv2
+    import numpy as np
 
     capture = cv2.VideoCapture(str(source))
     writer = None
@@ -58,11 +80,18 @@ def annotate_video(model, source, output, confidence, class_ids, confirm_confide
             )[0]
             if confirm_confidence is not None:
                 result = filter_unconfirmed_tracks(result, confirmed_ids, confirm_confidence)
-            writer.write(result.plot())
+            detections = detections_from_result(result)
+            if detections:
+                image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+                annotated = render_detections(image, detections)
+                writer.write(cv2.cvtColor(np.asarray(annotated), cv2.COLOR_RGB2BGR))
+            else:
+                writer.write(frame)
+            if on_detections is not None:
+                on_detections(detections)
             frame_count += 1
-            frames_with_detections += bool(len(result.boxes))
-            if result.boxes.id is not None:
-                track_ids.update(result.boxes.id.int().cpu().tolist())
+            frames_with_detections += bool(detections)
+            track_ids.update(item["track_id"] for item in detections if "track_id" in item)
             ok, frame = capture.read()
         return frame_count, frames_with_detections, len(track_ids)
     finally:

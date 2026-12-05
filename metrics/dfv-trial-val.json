@@ -1,0 +1,27 @@
+{
+  "dataset": "dfv-trial",
+  "split": "val",
+  "checkpoint": {
+    "filename": "best.pt",
+    "sha256": "bbb5750daf928d0593f48e3a8e288d46efff41ecacabfca37fe29e5cd3648e94"
+  },
+  "settings": {
+    "image_size": 416,
+    "device": "cpu"
+  },
+  "scope": {
+    "training_images": 32,
+    "evaluated_images": 12,
+    "evaluated_instances": 32,
+    "reported_processed_images": 400,
+    "reported_objects": 400,
+    "note": "Участник указал объём 400 фотографий, а в названии коммита указано 400 объектов. Доступная таблица Ultralytics относится к 12 изображениям и 32 объектам выборки val. Отдельные метрики для прогона объёмом 400 не подтверждены."
+  },
+  "results": {
+    "all": {"images": 12, "instances": 32, "precision": 0.797, "recall": 0.665, "map50": 0.677, "map50_95": 0.536},
+    "apple": {"images": 7, "instances": 12, "precision": 0.714, "recall": 0.667, "map50": 0.765, "map50_95": 0.623},
+    "banana": {"images": 2, "instances": 8, "precision": 1.0, "recall": 0.991, "map50": 1.0, "map50_95": 0.762},
+    "pear": {"images": 2, "instances": 3, "precision": 1.0, "recall": 0.0, "map50": 0.0398, "map50_95": 0.0304},
+    "orange": {"images": 3, "instances": 9, "precision": 0.475, "recall": 1.0, "map50": 0.904, "map50_95": 0.728}
+  }
+}

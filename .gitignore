@@ -1,0 +1,3 @@
+/data/app/
+/weights/*
+!/weights/best.pt
