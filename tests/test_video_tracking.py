@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from video_tracking import TrackMemory
+from video_tracking import TrackMemory, count_confirmed_tracks, summarize_tracks
 
 
 def observation(box, source_id=None, class_name="apple"):
@@ -61,3 +61,27 @@ class TrackMemoryTests(unittest.TestCase):
         first = memory.update(frame, [observation(box)], 0)[0]["track_id"]
         self.assertEqual(memory.update(frame, [observation(box, 23)], 3)[0]["track_id"], first)
         self.assertNotEqual(memory.update(frame, [observation(box, 46)], 110)[0]["track_id"], first)
+
+
+class TrackEvidenceTests(unittest.TestCase):
+    def test_counts_only_consistent_and_confident_tracks(self):
+        box = (10, 10, 40, 40)
+        sustained = observation(box, 1)
+        weak = dict(observation(box, 2, "corn"), confidence=.55)
+        flash = observation(box, 3, "potato")
+        frames = [[sustained, weak, flash]] + [[sustained, weak]] * 29
+        evidence = summarize_tracks(frames, fps=30)
+        self.assertEqual(count_confirmed_tracks(evidence, 1.0, .70), {"apple": 1})
+        self.assertEqual(count_confirmed_tracks(evidence, 0.0, 0.0), {"apple": 1, "corn": 1, "potato": 1})
+
+    def test_missing_frames_and_class_switches_do_not_extend_confirmation(self):
+        box = (10, 10, 40, 40)
+        apple = observation(box, 1)
+        similar = dict(observation(box, 1, "pear"), confidence=.80)
+        frames = [[apple]] * 12 + [[]] * 20 + [[apple]] * 12 + [[similar]] * 12
+        evidence = summarize_tracks(frames, fps=30)
+        self.assertEqual(len(evidence), 1)
+        self.assertEqual(evidence[0].class_name, "apple")
+        self.assertAlmostEqual(evidence[0].continuous_seconds, .4)
+        self.assertEqual(count_confirmed_tracks(evidence, .5, .70), {})
+        self.assertEqual(count_confirmed_tracks(evidence, .4, .70), {"apple": 1})

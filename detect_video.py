@@ -95,7 +95,7 @@ def annotate_video(
             frames_with_detections += bool(detections)
             track_ids.update(item["track_id"] for item in detections if "track_id" in item)
             ok, frame = capture.read()
-        return frame_count, frames_with_detections, len(track_ids)
+        return frame_count, frames_with_detections, len(track_ids), fps
     finally:
         if writer is not None:
             writer.release()
@@ -138,7 +138,7 @@ def main():
     try:
         with TemporaryDirectory(dir=args.output.parent) as temporary:
             rendered = Path(temporary) / "annotated.mp4"
-            frame_count, detected, tracks = annotate_video(
+            frame_count, detected, tracks, _ = annotate_video(
                 model, args.video, rendered, args.conf, class_ids, args.confirm_conf
             )
             rendered.replace(args.output)

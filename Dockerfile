@@ -17,13 +17,18 @@ RUN python -m pip install --no-cache-dir \
         torch==2.15.0+cpu torchvision==0.29.0+cpu \
     && python -m pip install --no-cache-dir -r requirements.txt
 
-COPY annotations.py detection_ui.py app.py detect_video.py detector.py history_app.py init_db.py nutrition.py save_scene.py show_lists.py video_app.py video_camera.js video_tracking.py ./
+COPY accounts.py account_web.py serve_local.py annotations.py detection_ui.py app.py detect_video.py detector.py history_app.py init_db.py nutrition.py save_scene.py show_lists.py video_app.py video_camera.js video_tracking.py ./
 COPY weights/best.pt weights/best.pt
+COPY pwa/www pwa/www
 
 RUN useradd --create-home --uid 10001 atomai \
     && mkdir -p data/app \
     && chown atomai:atomai data/app
 USER atomai
 
+ENV ATOMAI_SERVER_HOST=0.0.0.0 \
+    ATOMAI_SERVER_PORT=8501 \
+    FORWARDED_ALLOW_IPS=*
+
 EXPOSE 8501
-CMD ["python", "-m", "streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.headless=true", "--server.baseUrlPath=app"]
+CMD ["python", "serve_local.py"]

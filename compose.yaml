@@ -22,7 +22,6 @@ services:
       - "${ATOMAI_BIND:-127.0.0.1}:${ATOMAI_HTTPS_PORT:-8443}:443"
     volumes:
       - ./pwa/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./pwa/www:/srv/atomai:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

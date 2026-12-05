@@ -1,8 +1,8 @@
 from base64 import b64decode
 from binascii import Error as Base64Error
-from collections import Counter, defaultdict
 import logging
 import os
+import sqlite3
 import subprocess
 from io import BytesIO
 from pathlib import Path
@@ -13,11 +13,12 @@ import streamlit as st
 from PIL import Image
 
 from detect_video import annotate_video
-from detection_ui import clear_nutrition, select_classes, show_class_counts, show_nutrition
+from detection_ui import clear_nutrition, select_classes, show_annotated_video, show_class_counts, show_nutrition
 from detector import FruitDetector
 from history_app import show_detection_result
 from nutrition import FOOD_NAMES
-from save_scene import DATABASE_PATH, save_scene
+from save_scene import DATABASE_PATH, save_scene, save_video
+from video_tracking import count_confirmed_tracks, summarize_tracks
 
 
 LOGGER = logging.getLogger(__name__)
@@ -115,20 +116,13 @@ def process_video(video_bytes, weights, class_names=FOOD_NAMES):
         raise ValueError("В файле весов нет выбранных классов.")
 
     frame_detections = []
-    track_classes = defaultdict(Counter)
-
-    def store_detections(detections):
-        frame_detections.append(detections)
-        for item in detections:
-            if "track_id" in item:
-                track_classes[item["track_id"]][item["class_name"]] += item["confidence"]
 
     with TemporaryDirectory(dir=DATABASE_PATH.parent) as temporary:
         source = Path(temporary) / "input.mp4"
         output = Path(temporary) / "result.mp4"
         source.write_bytes(video_bytes)
-        frames, detected_frames, tracks = annotate_video(
-            model, source, output, 0.25, class_ids, on_detections=store_detections,
+        frames, detected_frames, tracks, fps = annotate_video(
+            model, source, output, 0.25, class_ids, on_detections=frame_detections.append,
         )
         browser_output = Path(temporary) / "browser.mp4"
         browser_playback = encode_for_browser(output, browser_output)
@@ -138,7 +132,7 @@ def process_video(video_bytes, weights, class_names=FOOD_NAMES):
             "frames": frames,
             "detected_frames": detected_frames,
             "tracks": tracks,
-            "class_counts": Counter(votes.most_common(1)[0][0] for votes in track_classes.values()),
+            "track_evidence": summarize_tracks(frame_detections, fps),
             "detections": frame_detections,
         }
 
@@ -162,7 +156,7 @@ def read_saved_frame(video_bytes, frame_index):
             capture.release()
 
 
-def show_video_upload(weights):
+def show_video_upload(weights, owner_id):
     source_choice = st.radio(
         "Источник видео", ["Загрузить файл", "Снять с камеры"], horizontal=True,
         key="video_source", on_change=clear_video_result,
@@ -201,26 +195,51 @@ def show_video_upload(weights):
     if result is None:
         return
 
-    if result["browser_playback"]:
-        st.video(result["video"])
-    else:
-        st.info("Браузер может не воспроизвести этот MP4. Скачайте его для просмотра.")
+    show_annotated_video(result["video"], source_name, result["browser_playback"], key="download_video")
     st.write(
         f"Обработано кадров: {result['frames']} · "
-        f"Кадров с детекциями: {result['detected_frames']} · Треков: {result['tracks']}"
-    )
-    st.download_button(
-        "Скачать видео с рамками",
-        data=result["video"],
-        mime="video/mp4",
-        file_name=f"{Path(source_name).stem}-annotated.mp4",
-        key="download_video",
-        on_click="ignore",
+        f"Кадров с детекциями: {result['detected_frames']}"
     )
 
     st.subheader("Найдено в видео")
-    show_class_counts(result["class_counts"])
-    show_nutrition(result["class_counts"], "video")
+    if "track_evidence" in result:
+        with st.expander("Настроить подсчёт объектов"):
+            duration_column, confidence_column = st.columns(2)
+            min_seconds = duration_column.number_input(
+                "Минимальное время подряд, с",
+                min_value=0.0, value=1.0, step=0.25,
+                key="video_min_seconds", on_change=clear_nutrition, args=("video",),
+            )
+            min_confidence = confidence_column.number_input(
+                "Минимальная средняя уверенность, %",
+                min_value=0, max_value=100, value=70, step=5,
+                key="video_min_confidence", on_change=clear_nutrition, args=("video",),
+            )
+        class_counts = count_confirmed_tracks(result["track_evidence"], min_seconds, min_confidence / 100)
+        st.caption(f"В подсчёте: {min_seconds:g} с подряд и средняя уверенность от {min_confidence}%.")
+        show_class_counts(class_counts)
+        show_nutrition(class_counts, "video")
+        if "saved_video_id" in result:
+            st.success(f"Видео сохранено в историю. Запись №{result['saved_video_id']}.")
+        elif st.button("Сохранить видео в историю", key="save_full_video"):
+            summary = {
+                "browser_playback": result["browser_playback"],
+                "frames": result["frames"],
+                "detected_frames": result["detected_frames"],
+                "class_counts": dict(class_counts),
+                "min_seconds": min_seconds,
+                "min_confidence_percent": min_confidence,
+            }
+            try:
+                with st.spinner("Сохраняем видео в историю…"):
+                    result["saved_video_id"] = save_video(source_name, result["video"], summary, owner_id=owner_id)
+            except (OSError, ValueError, sqlite3.Error):
+                LOGGER.exception("Failed to save video to history")
+                st.error("Не удалось сохранить видео. Попробуйте ещё раз.")
+            else:
+                st.rerun()
+    else:
+        st.info("Нажмите «Распознать видео» ещё раз, чтобы применить пороги подсчёта.")
 
     if not st.checkbox("Выбрать кадр для истории", key="video_choose_frame"):
         return
@@ -243,5 +262,6 @@ def show_video_upload(weights):
             source_name=source_name,
             detections=detections,
             video_time_ms=time_ms,
+            owner_id=owner_id,
         )
         st.success(f"Кадр сохранён в историю. Запись №{scene_id}.")

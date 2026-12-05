@@ -17,3 +17,10 @@
 !weights/
 weights/*
 !weights/best.pt
+!accounts.py
+!account_web.py
+!serve_local.py
+!pwa/
+pwa/*
+!pwa/www/
+!pwa/www/**

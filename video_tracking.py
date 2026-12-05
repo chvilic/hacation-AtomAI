@@ -161,3 +161,53 @@ class TrackMemory:
             self.remember(track_id, item, histograms[index], frame_index)
             result.append(dict(item, track_id=track_id))
         return result
+
+
+@dataclass
+class ClassObservations:
+    last_frame: int = -2
+    streak: int = 0
+    longest_streak: int = 0
+    sightings: int = 0
+    confidence_sum: float = 0.0
+
+    def observe(self, frame, confidence):
+        self.streak = self.streak + 1 if frame == self.last_frame + 1 else 1
+        self.longest_streak = max(self.longest_streak, self.streak)
+        self.last_frame = frame
+        self.sightings += 1
+        self.confidence_sum += confidence
+
+
+@dataclass(frozen=True)
+class TrackEvidence:
+    class_name: str
+    continuous_seconds: float
+    mean_confidence: float
+
+
+def summarize_tracks(frame_detections, fps):
+    observations = defaultdict(lambda: defaultdict(ClassObservations))
+    for frame, detections in enumerate(frame_detections):
+        for item in detections:
+            track_id = item.get("track_id")
+            if track_id is not None:
+                observations[track_id][item["class_name"]].observe(frame, item["confidence"])
+
+    evidence = []
+    for classes in observations.values():
+        name, observed = max(classes.items(), key=lambda pair: pair[1].confidence_sum)
+        evidence.append(TrackEvidence(
+            class_name=name,
+            continuous_seconds=observed.longest_streak / fps,
+            mean_confidence=observed.confidence_sum / observed.sightings,
+        ))
+    return evidence
+
+
+def count_confirmed_tracks(evidence, min_seconds, min_confidence):
+    return Counter(
+        track.class_name
+        for track in evidence
+        if track.continuous_seconds >= min_seconds and track.mean_confidence >= min_confidence
+    )

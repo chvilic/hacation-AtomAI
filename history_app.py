@@ -1,9 +1,6 @@
-import json
 from collections import Counter
-from io import BytesIO
 
 import streamlit as st
-from PIL import Image, ImageOps
 
 from annotations import render_detections
 from detection_ui import show_class_counts
@@ -15,10 +12,10 @@ def show_detection_result(image, detections, caption):
     show_class_counts(Counter(item["class_name"] for item in detections))
 
 
-def show_history():
+def show_history(owner_id):
     st.title("История")
 
-    scenes = list_scenes()
+    scenes = list_scenes(owner_id)
     if not scenes:
         st.info("Сохранённых сцен пока нет.")
         return
@@ -26,9 +23,11 @@ def show_history():
     labels = {}
     for scene in scenes:
         scene_id = scene["id"]
-        labels[scene_id] = (
-            f"№{scene_id} — {scene['source_name']} — {scene['created_at']}"
-        )
+        if scene["is_full_video"]:
+            kind = "Видео целиком"
+        else:
+            kind = "Кадр из видео" if scene["source_type"] == "video" else "Фото"
+        labels[scene_id] = f"№{scene_id} — {kind} — {scene['source_name']} — {scene['created_at']}"
 
     selected_id = st.selectbox(
         "Выбери запись",
@@ -36,27 +35,31 @@ def show_history():
         format_func=labels.get,
     )
 
-    scene = get_scene(selected_id)
+    scene = get_scene(selected_id, owner_id, include_media=False)
     if scene is None:
         st.warning("Запись не найдена.")
         return
 
-    if scene["video_time_ms"] is not None:
-        seconds = scene["video_time_ms"] / 1000
-        st.write(f"Время кадра в видео: {seconds:.2f} с")
+    base = f"/account/history/{selected_id}"
+    if scene["is_full_video"]:
+        summary = scene["video_summary"]
+        if summary["browser_playback"]:
+            st.html(f'<video controls playsinline preload="metadata" style="width:100%" src="{base}/video"></video>')
+        st.markdown(f"[Скачать видео с рамками]({base}/download)")
+        st.write(
+            f"Обработано кадров: {summary['frames']} · "
+            f"Кадров с детекциями: {summary['detected_frames']}"
+        )
+        st.caption(
+            f"Пороги при сохранении: {summary['min_seconds']:g} с подряд "
+            f"и средняя уверенность от {summary['min_confidence_percent']}%."
+        )
+        show_class_counts(summary["class_counts"])
+    else:
+        if scene["video_time_ms"] is not None:
+            seconds = scene["video_time_ms"] / 1000
+            st.write(f"Время кадра в видео: {seconds:.2f} с")
+        st.html(f'<img src="{base}/preview" alt="Кадр с рамками" style="width:100%;object-fit:contain">')
+        show_class_counts(Counter(item["class_name"] for item in scene["detections"]))
 
-    with Image.open(BytesIO(scene["image_bytes"])) as source:
-        image = ImageOps.exif_transpose(source).convert("RGB")
-    show_detection_result(image, scene["detections"], scene["source_name"])
-
-    export_record = {key: value for key, value in scene.items() if key != "image_bytes"}
-    st.download_button(
-        "Скачать запись JSON",
-        data=json.dumps(export_record, ensure_ascii=False, indent=2),
-        file_name=f"scene_{selected_id}.json",
-        mime="application/json",
-    )
-
-
-if __name__ == "__main__":
-    show_history()
+    st.markdown(f"[Скачать запись JSON]({base}/record)")

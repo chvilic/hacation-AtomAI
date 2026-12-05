@@ -1,4 +1,5 @@
 from collections import Counter
+from pathlib import Path
 
 import streamlit as st
 
@@ -61,3 +62,18 @@ def show_nutrition(detected_foods, prefix):
         proteins.metric("Белки", f"{totals['protein_g']:.1f} г")
         fats.metric("Жиры", f"{totals['fat_g']:.1f} г")
         carbs.metric("Углеводы", f"{totals['carbs_g']:.1f} г")
+
+
+def show_annotated_video(video_bytes, source_name, browser_playback, key):
+    if browser_playback:
+        st.video(video_bytes)
+    else:
+        st.info("Браузер может не воспроизвести этот MP4. Скачайте его для просмотра.")
+    st.download_button(
+        "Скачать видео с рамками",
+        data=video_bytes,
+        mime="video/mp4",
+        file_name=f"{Path(source_name).stem}-annotated.mp4",
+        key=key,
+        on_click="ignore",
+    )

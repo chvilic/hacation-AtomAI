@@ -5,10 +5,10 @@ from pathlib import Path
 import streamlit as st
 from PIL import Image, ImageOps
 
+from accounts import SESSION_COOKIE, session_user
 from detection_ui import clear_nutrition, select_classes, show_nutrition
 from detector import FruitDetector
 from history_app import show_detection_result, show_history
-from init_db import init_database
 from save_scene import save_scene
 from video_app import show_video_upload
 
@@ -21,7 +21,7 @@ def clear_photo_result():
     clear_nutrition("photo")
 
 
-def show_photo_upload():
+def show_photo_upload(owner_id):
     source_choice = st.radio(
         "Источник фото", ["Загрузить файл", "Снять с камеры"], horizontal=True,
         key="photo_source", on_change=clear_photo_result,
@@ -72,20 +72,34 @@ def show_photo_upload():
             source_type="photo",
             source_name=source_name,
             detections=result["detections"],
+            owner_id=owner_id,
         )
         st.rerun()
 
 
 def main():
     st.title("Распознавание фруктов")
-    init_database()
+    user = session_user(st.context.cookies.get(SESSION_COOKIE))
+    if user is None:
+        st.info("Откройте приложение через serve_local.py и войдите в свой аккаунт.")
+        st.markdown("[Войти в AtomAI](/account)")
+        return
+    if st.session_state.get("account_owner_id") != user.id:
+        st.session_state.clear()
+        st.session_state["account_owner_id"] = user.id
+
+    st.sidebar.write(f"Аккаунт: {user.username}")
+    st.sidebar.html(
+        '<form action="/account/sign-out" method="post" target="_top">'
+        '<button type="submit">Выйти</button></form>'
+    )
     photo_tab, video_tab, history_tab = st.tabs(["Фото", "Видео", "История"])
     with photo_tab:
-        show_photo_upload()
+        show_photo_upload(user.id)
     with video_tab:
-        show_video_upload(Path(os.environ.get("ATOMAI_WEIGHTS") or DEFAULT_WEIGHTS))
+        show_video_upload(Path(os.environ.get("ATOMAI_WEIGHTS") or DEFAULT_WEIGHTS), user.id)
     with history_tab:
-        show_history()
+        show_history(user.id)
 
 
 if __name__ == "__main__":
