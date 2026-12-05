@@ -1,2 +1,3 @@
 /data/app/
-/weights/
+/weights/*
+!/weights/best.pt
