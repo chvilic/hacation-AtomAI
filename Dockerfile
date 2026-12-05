@@ -17,7 +17,7 @@ RUN python -m pip install --no-cache-dir \
         torch==2.15.0+cpu torchvision==0.29.0+cpu \
     && python -m pip install --no-cache-dir -r requirements.txt
 
-COPY annotations.py detection_ui.py app.py detect_video.py detector.py history_app.py init_db.py nutrition.py save_scene.py show_lists.py video_app.py video_camera.js ./
+COPY annotations.py detection_ui.py app.py detect_video.py detector.py history_app.py init_db.py nutrition.py save_scene.py show_lists.py video_app.py video_camera.js video_tracking.py ./
 COPY weights/best.pt weights/best.pt
 
 RUN useradd --create-home --uid 10001 atomai \

@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from annotations import render_detections
+from video_tracking import TrackMemory
 
 
 FRUIT_CLASSES = {"apple", "banana", "pear", "orange"}
@@ -63,6 +64,7 @@ def annotate_video(
         if not writer.isOpened():
             raise ValueError(f"Не удалось начать запись MP4 в {output}")
 
+        memory = TrackMemory(fps)
         frame_count = 0
         frames_with_detections = 0
         track_ids = set()
@@ -80,7 +82,7 @@ def annotate_video(
             )[0]
             if confirm_confidence is not None:
                 result = filter_unconfirmed_tracks(result, confirmed_ids, confirm_confidence)
-            detections = detections_from_result(result)
+            detections = memory.update(frame, detections_from_result(result), frame_count)
             if detections:
                 image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                 annotated = render_detections(image, detections)

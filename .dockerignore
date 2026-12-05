@@ -13,6 +13,7 @@
 !show_lists.py
 !video_app.py
 !video_camera.js
+!video_tracking.py
 !weights/
 weights/*
 !weights/best.pt
