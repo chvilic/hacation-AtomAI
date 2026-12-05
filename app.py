@@ -73,7 +73,7 @@ def show_photo_upload():
             return
 
         with st.spinner("Распознаём фрукты…"):
-            detections = FruitDetector(str(weights_path)).detect(image, class_names=FOOD_NAMES)
+            detections = FruitDetector(str(weights_path)).detect_photo(image, class_names=FOOD_NAMES)
         st.session_state["photo_result"] = {"detections": detections}
 
     result = st.session_state.get("photo_result")
