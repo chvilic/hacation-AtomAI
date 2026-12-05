@@ -1,4 +1,4 @@
-"""Обнаруживает фрукты на кадрах видео и сохраняет MP4 с рамками."""
+"""Отслеживает фрукты между кадрами и сохраняет MP4 с рамками и ID."""
 
 import argparse
 import math
@@ -9,7 +9,17 @@ from tempfile import TemporaryDirectory
 FRUIT_CLASSES = {"apple", "banana", "pear", "orange"}
 
 
-def annotate_video(model, source, output, confidence, class_ids):
+def filter_unconfirmed_tracks(result, confirmed_ids, threshold):
+    if result.boxes.id is None:
+        return result[:0]
+
+    track_ids = result.boxes.id.int().cpu().tolist()
+    scores = result.boxes.conf.cpu().tolist()
+    confirmed_ids.update(track_id for track_id, score in zip(track_ids, scores) if score >= threshold)
+    return result[[index for index, track_id in enumerate(track_ids) if track_id in confirmed_ids]]
+
+
+def annotate_video(model, source, output, confidence, class_ids, confirm_confidence=None):
     import cv2
 
     capture = cv2.VideoCapture(str(source))
@@ -33,20 +43,28 @@ def annotate_video(model, source, output, confidence, class_ids):
 
         frame_count = 0
         frames_with_detections = 0
+        track_ids = set()
+        confirmed_ids = set()
         while ok:
-            result = model.predict(
+            result = model.track(
                 frame,
+                persist=True,
+                tracker="bytetrack.yaml",
                 conf=confidence,
                 classes=class_ids,
                 imgsz=416,
                 device="cpu",
                 verbose=False,
             )[0]
+            if confirm_confidence is not None:
+                result = filter_unconfirmed_tracks(result, confirmed_ids, confirm_confidence)
             writer.write(result.plot())
             frame_count += 1
             frames_with_detections += bool(len(result.boxes))
+            if result.boxes.id is not None:
+                track_ids.update(result.boxes.id.int().cpu().tolist())
             ok, frame = capture.read()
-        return frame_count, frames_with_detections
+        return frame_count, frames_with_detections, len(track_ids)
     finally:
         if writer is not None:
             writer.release()
@@ -59,6 +77,11 @@ def main():
     parser.add_argument("--weights", type=Path, required=True, help="Локальный файл весов YOLO (.pt)")
     parser.add_argument("--output", type=Path, required=True, help="Выходной MP4 без звука")
     parser.add_argument("--conf", type=float, default=0.25, help="Порог уверенности от 0 до 1")
+    parser.add_argument(
+        "--confirm-conf",
+        type=float,
+        help="Минимальная уверенность для первого показа трека",
+    )
     args = parser.parse_args()
 
     if not args.video.is_file():
@@ -69,6 +92,8 @@ def main():
         parser.error("Укажи отдельный выходной файл с расширением .mp4")
     if not 0 < args.conf <= 1:
         parser.error("Порог должен быть больше 0 и не больше 1")
+    if args.confirm_conf is not None and not args.conf <= args.confirm_conf <= 1:
+        parser.error("--confirm-conf должен быть не ниже --conf и не больше 1")
 
     from ultralytics import YOLO
 
@@ -82,11 +107,16 @@ def main():
     try:
         with TemporaryDirectory(dir=args.output.parent) as temporary:
             rendered = Path(temporary) / "annotated.mp4"
-            frame_count, detected = annotate_video(model, args.video, rendered, args.conf, class_ids)
+            frame_count, detected, tracks = annotate_video(
+                model, args.video, rendered, args.conf, class_ids, args.confirm_conf
+            )
             rendered.replace(args.output)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
-    print(f"Обработано кадров: {frame_count}. Кадров с детекциями: {detected}. Видео: {args.output}")
+    print(
+        f"Обработано кадров: {frame_count}. Кадров с детекциями: {detected}. "
+        f"ID треков за ролик: {tracks}. Видео: {args.output}"
+    )
 
 
 if __name__ == "__main__":
