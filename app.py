@@ -35,7 +35,7 @@ def show_nutrition(detections):
     totals = Counter()
     for food in foods:
         grams = st.number_input(
-            f"{FOOD_NAMES[food]} — масса, г", min_value=0.0, step=1.0, key=f"nutrition_grams_{food}"
+            f"{FOOD_NAMES[food]} — масса, г", min_value=0, value=0, step=1, key=f"nutrition_grams_{food}"
         )
         if grams > 0:
             totals.update(calculate_portion(food, grams))
