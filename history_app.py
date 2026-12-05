@@ -1,3 +1,4 @@
+import json
 from collections import Counter
 from io import BytesIO
 
@@ -5,6 +6,27 @@ import streamlit as st
 from PIL import Image, ImageDraw, ImageOps
 
 from show_lists import get_scene, list_scenes
+
+
+def show_detection_result(image, detections, caption):
+    annotated_image = image.copy()
+    draw = ImageDraw.Draw(annotated_image)
+    counts = Counter()
+
+    for detection in detections:
+        fruit = detection["class_name"]
+        confidence = detection["confidence"]
+        x1, y1, x2, y2 = detection["bbox_xyxy"]
+
+        draw.rectangle((x1, y1, x2, y2), outline="yellow", width=3)
+        draw.text((x1 + 4, y1 + 4), f"{fruit} {confidence:.0%}", fill="yellow")
+        counts[fruit] += 1
+
+    st.image(annotated_image, caption=caption)
+    st.write(
+        f"Яблоки: {counts['apple']} · Бананы: {counts['banana']} · "
+        f"Груши: {counts['pear']} · Апельсины: {counts['orange']}"
+    )
 
 
 def show_history():
@@ -37,24 +59,16 @@ def show_history():
         seconds = scene["video_time_ms"] / 1000
         st.write(f"Время кадра в видео: {seconds:.2f} с")
 
-    image = Image.open(BytesIO(scene["image_bytes"]))
-    image = ImageOps.exif_transpose(image).convert("RGB")
-    draw = ImageDraw.Draw(image)
-    counts = Counter()
+    with Image.open(BytesIO(scene["image_bytes"])) as source:
+        image = ImageOps.exif_transpose(source).convert("RGB")
+    show_detection_result(image, scene["detections"], scene["source_name"])
 
-    for detection in scene["detections"]:
-        fruit = detection["class_name"]
-        confidence = detection["confidence"]
-        x1, y1, x2, y2 = detection["bbox_xyxy"]
-
-        draw.rectangle((x1, y1, x2, y2), outline="yellow", width=3)
-        draw.text((x1 + 4, y1 + 4), f"{fruit} {confidence:.0%}", fill="yellow")
-        counts[fruit] += 1
-
-    st.image(image, caption=scene["source_name"])
-    st.write(
-        f"Яблоки: {counts['apple']} · Бананы: {counts['banana']} · "
-        f"Груши: {counts['pear']} · Апельсины: {counts['orange']}"
+    export_record = {key: value for key, value in scene.items() if key != "image_bytes"}
+    st.download_button(
+        "Скачать запись JSON",
+        data=json.dumps(export_record, ensure_ascii=False, indent=2),
+        file_name=f"scene_{selected_id}.json",
+        mime="application/json",
     )
 
 
